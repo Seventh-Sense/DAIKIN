@@ -2,8 +2,6 @@ import { message } from "ant-design-vue";
 import * as XLSX from "xlsx";
 import { exportToExcel } from "../../DeviceManage/utils/xlsx";
 import { formatDateTimeToMinute } from "../../until/util";
-import { useControllerStore } from "@/pinia/modules/controller";
-import { useStepStore } from "@/pinia/modules/step";
 
 const formatMessage = (key: string, params?: Record<string, any>) => {
   if (!window.$i18n) return key;
@@ -30,9 +28,6 @@ type ConfigRow = {
   port: string;
   encode_format: number;
   last_will_topic: string;
-  username: string;
-  password: string;
-  client_id: string;
 };
 
 /**
@@ -52,9 +47,6 @@ function extractConfigRows(mqttObj: Record<string, any>): Array<ConfigRow> {
       port: r.port ?? "",
       encode_format: r.encode_format ?? 2,
       last_will_topic: r.last_will_topic ?? "",
-      username: r.username ?? "",
-      password: r.password ?? "",
-      client_id: r.client_id ?? "",
     });
   }
 
@@ -68,9 +60,6 @@ function extractConfigRows(mqttObj: Record<string, any>): Array<ConfigRow> {
       port: r.port ?? "",
       encode_format: r.encode_format ?? 2,
       last_will_topic: r.last_will_topic ?? "",
-      username: r.username ?? "",
-      password: r.password ?? "",
-      client_id: r.client_id ?? "",
     });
   }
 
@@ -138,11 +127,12 @@ function rebuildMqttObject(
   configRows: Array<ConfigRow>,
   topicRows: any[],
 ): Record<string, any> {
-  const controllerStore = useControllerStore();
-  const stepStore = useStepStore();
-  const currentIP = stepStore.getCurrentIP();
-
   const result: Record<string, any> = {};
+
+  const PRIMARY_BASE = 1000;
+  const SECONDARY_BASE = 2000;
+  let primaryIdx = 0;
+  let secondaryIdx = 0;
 
   const hasPrimary = configRows.some(
     (c) => c.role === "primary" && (c.host ?? "").toString().trim() !== "" && (c.port ?? "").toString().trim() !== "",
@@ -160,13 +150,10 @@ function rebuildMqttObject(
   const secondaryConfig = configRows.find((c) => c.role === "secondary");
 
   for (const row of topicRows) {
-    const { topicCore, username, password, client_id } = rebuildTopicFromRow(
-      row,
-      (primaryConfig?.password ?? secondaryConfig?.password ?? "").toString(),
-    );
+    const { topicCore, username, password, client_id } = rebuildTopicFromRow(row);
 
     if (hasPrimary && primaryConfig) {
-      const key = controllerStore.nextMqttPrimaryKey(currentIP);
+      const key = `mqtt${PRIMARY_BASE + primaryIdx++}`;
       result[key] = {
         host: (primaryConfig.host ?? "").toString().trim(),
         port: (primaryConfig.port ?? "").toString().trim(),
@@ -186,7 +173,7 @@ function rebuildMqttObject(
     }
 
     if (hasSecondary && secondaryConfig) {
-      const key = controllerStore.nextMqttSecondaryKey(currentIP);
+      const key = `mqtt${SECONDARY_BASE + secondaryIdx++}`;
       result[key] = {
         host: (secondaryConfig.host ?? "").toString().trim(),
         port: (secondaryConfig.port ?? "").toString().trim(),
