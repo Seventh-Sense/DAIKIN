@@ -118,7 +118,7 @@ import Icons from "@/icons/index.vue";
 import { ref, computed, nextTick, onMounted, onUnmounted, provide } from "vue";
 import { useRoute } from "vue-router";
 import { DeviceTypeEnum } from "../DeviceManage/utils/options";
-import { message } from "ant-design-vue";
+import { message, Modal } from "ant-design-vue";
 import ModbusPointModal from "./ModbusPointModal/index.vue";
 import BACnetPointModal from "./BACnetPointModal/index.vue";
 import KNXPointModal from "./KNXPointModal/index.vue";
@@ -311,15 +311,24 @@ const initData = async () => {
   loading.value = false;
 };
 
-const onClearAll = async () => {
-  loading.value = true;
+const onClearAll = () => {
+  Modal.confirm({
+    title: t("connectivity_check.clear"),
+    content: t("msg.clear_all_confirm"),
+    okText: t("common.confirm"),
+    cancelText: t("common.cancel"),
+    okType: "danger",
+    onOk: async () => {
+      loading.value = true;
 
-  controllerStore.clearAllPointsByDeviceID(currentIP, deviceInfo.value.id);
+      controllerStore.clearAllPointsByDeviceID(currentIP, deviceInfo.value.id);
 
-  data.value = [];
-  message.success(t("msg.clear_all_success"));
+      data.value = [];
+      message.success(t("msg.clear_all_success"));
 
-  loading.value = false;
+      loading.value = false;
+    },
+  });
 };
 
 const onAdd = () => {

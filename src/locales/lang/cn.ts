@@ -413,6 +413,7 @@ export default {
     delete_success: "点位删除成功",
     delete_failed: "点位删除失败，请稍后重试",
     delete_error: "删除点位时发生异常，请检查网络或联系管理员",
+    clear_all_confirm: "确定要清空所有点位吗？此操作不可恢复。",
     clear_all_success: "所有点位已清空",
     clear_all_failed: "清空所有点位失败，请稍后重试",
     clear_all_error: "清空点位时发生异常，请检查网络或联系管理员",

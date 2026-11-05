@@ -423,6 +423,7 @@ export default {
     delete_failed: "Failed to delete point, please try again later",
     delete_error:
       "An error occurred while deleting the point, please check the network or contact the administrator",
+    clear_all_confirm: "Are you sure you want to clear all points? This action cannot be undone.",
     clear_all_success: "All points have been cleared",
     clear_all_failed: "Failed to clear all points, please try again later",
     clear_all_error:
