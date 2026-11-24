@@ -250,6 +250,21 @@ const handleSubmitByType = async (data: DataType) => {
       const offlinePoint = createModbusRTUOfflinePoint(data.name);
       controllerStore.addPointToControllerDevice(ip, params.uid, offlinePoint);
     }
+  } else if (
+    props.isEdit &&
+    data.type === DeviceTypeEnum.ModbusRTU &&
+    data.property.auto_create_offline === 0
+  ) {
+    // 编辑模式关闭离线点位：删除已有的离线点位
+    const existingPoints = controllerStore.getControllerPointsByDeviceId(
+      ip,
+      params.uid,
+    );
+    existingPoints
+      .filter((p: any) => p.is_status === true)
+      .forEach((p: any) => {
+        controllerStore.deletePointFromControllerDevice(ip, params.uid, p.uid);
+      });
   }
 
   // 如果是 ModbusRTU，store → controllerMap 全量对齐
