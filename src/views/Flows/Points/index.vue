@@ -189,7 +189,9 @@ const columns = computed(() => {
       dataIndex: "currentValue",
       customRender: ({ record }: any) => {
         const val = currentValues.value[record.uid];
-        return val !== undefined && val !== null ? String(val) : "-";
+        if (val === undefined || val === null) return "-";
+        const num = Number(val);
+        return Number.isFinite(num) ? String(parseFloat(num.toFixed(4))) : String(val);
       },
     },
     {

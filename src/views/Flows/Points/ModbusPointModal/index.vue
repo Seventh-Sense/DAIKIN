@@ -185,7 +185,7 @@ const { t } = useI18n();
 const isStatusPoint = computed(() => props.isEdit && props.editData?.is_status === true);
 
 // 高级设置属性列表
-const advancedSettings = ref(['enable', 'status_list', 'high_limit', 'low_limit', 'deadband']);
+const advancedSettings = ref(['enable', 'status_list', 'high_limit', 'low_limit', 'deadband', 'min', 'max', 'unit']);
 
 const defaultData = {
   uid: "",
