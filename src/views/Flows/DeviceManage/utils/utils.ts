@@ -612,6 +612,7 @@ const POINT_FIELD_CONFIG = {
     unit: point.property?.unit,
     min: point.property?.min,
     max: point.property?.max,
+    delay_receive: point.property?.delay_receive,
     description: point.description,
     m: point.m,
     is_status: point.is_status ? 1 : 0,
@@ -637,6 +638,7 @@ const POINT_FIELD_CONFIG = {
     high_limit: point.property?.high_limit,
     low_limit: point.property?.low_limit,
     deadband: point.property?.deadband,
+    delay_receive: point.property?.delay_receive,
     bits_info: point.property?.bits_info,
     description: point.description,
     m: point.m,
@@ -882,6 +884,10 @@ const transformPointRow = (row: any, type: string) => {
           unit: row.unit,
           min: row.min,
           max: row.max,
+          delay_receive:
+            row.delay_receive != null && row.delay_receive !== ""
+              ? Number(row.delay_receive)
+              : 0,
         },
       };
 
@@ -919,6 +925,10 @@ const transformPointRow = (row: any, type: string) => {
             row.deadband != null && row.deadband !== ""
               ? Number(row.deadband)
               : null,
+          delay_receive:
+            row.delay_receive != null && row.delay_receive !== ""
+              ? Number(row.delay_receive)
+              : 0,
           bits_info:
             row.bits_info != null && row.bits_info !== ""
               ? Number(row.bits_info)

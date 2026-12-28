@@ -77,6 +77,9 @@
         <div v-else-if="key === 'min' || key === 'max'">
           <a-input-number v-model:value="data[key]" style="width: 100%" />
         </div>
+        <div v-else-if="key === 'delay_receive'">
+          <a-input-number v-model:value="data[key]" :min="0" style="width: 100%" />
+        </div>
         <div v-else></div>
       </div>
 
@@ -205,6 +208,7 @@ const defaultData = {
   max: null,
   unit: "",
   writable: 1,
+  delay_receive: 0,
   enable: 0,
   status_list: 1,
   high_limit: 100,
@@ -233,6 +237,7 @@ const MODBUS_ID_MAP = (key: string) => {
     min: t("device_manage.min"),
     max: t("device_manage.max"),
     writable: t("device_manage.writable"),
+    delay_receive: t("device_manage.delay_receive"),
     enable: t("device_manage.enable"),
     status_list: t("device_manage.status_list"),
     high_limit: t("device_manage.high_limit"),
@@ -340,6 +345,7 @@ const addNewPoint = async () => {
       unit: data.value.unit,
       min: data.value.min === null ? undefined : data.value.min,
       max: data.value.max === null ? undefined : data.value.max,
+      delay_receive: data.value.delay_receive,
       enable: deviceType.value === "ModbusRTU" ? data.value.enable === 1 : undefined,
       status_list:
         deviceType.value === "ModbusRTU" &&
@@ -419,6 +425,7 @@ const addNewPoints = async () => {
           unit: data.value.unit,
           min: data.value.min === null ? undefined : data.value.min,
           max: data.value.max === null ? undefined : data.value.max,
+          delay_receive: data.value.delay_receive,
           enable: deviceType.value === "ModbusRTU" ? data.value.enable === 1 : undefined,
           status_list:
             deviceType.value === "ModbusRTU" &&
@@ -511,6 +518,7 @@ watch(
         min: property.min,
         max: property.max,
         writable: props.editData.writable ? 1 : 0,
+        delay_receive: property.delay_receive ?? 0,
         enable: property.enable !== undefined ? (property.enable ? 1 : 0) : 1,
         status_list: property.status_list !== undefined ? (property.status_list ? 1 : 0) : 1,
         high_limit: property.high_limit || null,

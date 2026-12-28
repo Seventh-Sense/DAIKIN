@@ -369,6 +369,7 @@ export default {
     compulsion: "强制",
     advance_option: "高级选项",
     writable: "可写",
+    delay_receive: "数据延迟接收（S）",
     enable: "启用",
     min: "最小值",
     max: "最大值",

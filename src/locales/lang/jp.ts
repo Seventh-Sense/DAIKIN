@@ -383,6 +383,7 @@ export default {
     compulsion: "強制",
     advance_option: "詳細設定",
     writable: "書込み可能",
+    delay_receive: "データ遅延受信（S）",
     enable: "有効",
     min: "最小値",
     max: "最大値",

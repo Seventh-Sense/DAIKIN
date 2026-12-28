@@ -376,6 +376,7 @@ export default {
     compulsion: "Compel",
     advance_option: "Advanced options",
     writable: "Writable",
+    delay_receive: "Data Delay Receive (S)",
     enable: "Enable",
     min: "Min Value",
     max: "Max Value",
